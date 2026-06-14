@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Quest 💖 Certificate Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+height:100vh;
+overflow:hidden;
+background:radial-gradient(#0b1a3a,#050814);
+color:white;
+}
+
+/* SCREEN */
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+.active{display:flex;flex-direction:column}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:20px;
+width:90%;
+max-width:400px;
+backdrop-filter:blur(10px);
+}
+
+/* BUTTON */
+button{
+padding:10px 15px;
+margin:6px;
+border:none;
+border-radius:10px;
+background:gold;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* INPUT */
+input{
+width:90%;
+padding:10px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+}
+
+/* TOP */
+.top{
+position:absolute;
+top:10px;
+left:10px;
+color:gold;
+font-size:14px;
+}
+
+/* RING */
+.ring{
+font-size:80px;
+animation:glow 1.2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px gold}
+to{text-shadow:0 0 40px gold}
+}
+
+/* ❤️ SLIDER */
+.slider{
+width:100%;
+max-width:350px;
+height:220px;
+overflow:hidden;
+border-radius:15px;
+margin-top:15px;
+}
+
+.slides{
+display:flex;
+width:400%;
+height:100%;
+/* smoother transform */
+will-change: transform;
+/* step-based to avoid end-cycle glitch */
+animation:slide 12s infinite steps(4);
+}
+
+.slides img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+/* ANIMATION */
+@keyframes slide{
+/* 4 slides: translate to -0%, -25%, -50%, -75% of the container */
+0%{transform:translateX(0)}
+25%{transform:translateX(-25%)}
+50%{transform:translateX(-50%)}
+75%{transform:translateX(-75%)}
+100%{transform:translateX(0)}
+}
+/* CERTIFICATE */
+.certificate{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+width:90%;
+max-width:420px;
+}
+
+.line{
+margin-top:10px;
+border-bottom:1px solid #aaa;
+padding:5px;
+font-weight:bold;
+}
+
+.signatureFinal{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+color:#222;
+}
+
+/* EFFECTS */
+.heart,.petal{
+position:absolute;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);opacity:1}
+to{transform:translateY(-10vh);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top" id="progress">0 / 3 puzzles solved</div>
+
+<!-- START -->
+<div class="screen active" id="s1">
+<div class="card">
+<h2>🎉 Birthday Quest</h2>
+<p>Solve all puzzles to unlock your love certificate 💖</p>
+<button onclick="show('s2')">Start</button>
+</div>
+</div>
+
+<!-- PUZZLES -->
+<div class="screen" id="s2">
+<div class="card">
+
+<h3>💖 Puzzle 1</h3>
+<p>What grows when cared for?</p>
+<input id="q1">
+<button onclick="check1()">Submit</button>
+<p id="m1"></p>
+
+<hr>
+
+<h3>🛅 Puzzle 2</h3>
+<p>Decode: 19-1-2-2-1-20-8-9-14-1 </p>
+
+<input id="q2" placeholder="Enter The Reciever's name here">
+
+<button onclick="check2()">Unlock</button>
+<p id="m2"></p>
+
+<hr>
+
+<h3>❤️ Puzzle 3</h3>
+<p>What is my greatest adventure?</p>
+
+<button onclick="check3('you')">You</button>
+<button onclick="check3('sabbathina')">Sabbathina</button>
+<button onclick="check3('us')">Us</button>
+
+<p id="m3"></p>
+
+</div>
+</div>
+
+<!-- CERTIFICATE (AUTO SHOW) -->
+<div class="screen" id="cert">
+<div class="certificate">
+
+<h2 style="text-align:center;">🎓 LOVE CERTIFICATE 🎓</h2>
+
+<p>This is certificate of Love From</p>
+
+<div class="line">Peter Blay</div>
+
+<p>has completed the quest of love and devotion.</p>
+
+<p>Awarded to:</p>
+
+<input id="sabby" placeholder="Type Sabbathina's name">
+
+<div class="signatureFinal" id="finalSig">
+</div>
+
+<button onclick="finish()">Finalize ❤️</button>
+
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="end">
+  <div class="card">
+
+    <div class="ring">💍</div>
+    <h2>Forever Sealed</h2>
+    <p>You are my always ❤️</p>
+
+    <!-- ❤️ SLIDER -->
+    <div class="slider">
+      <div class="slides">
+        <img src="IMG-20251115-WA0004.jpg">
+        <img src="IMG-20251203-WA0060.jpg">
+        <img src="2a2f111c-7853-4541-a5ed-f847cd4f4b4c.jpeg">
+        <img src="IMG-20251115-WA0004.jpg">
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+
+let solved = 0;
+
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+update();
+}
+
+/* ASSETS LOADER (ensure images viewed before heart animation) */
+function assetsLoaded(){
+  const imgs = Array.from(document.querySelectorAll('.slides img'));
+  if(imgs.length === 0) return Promise.resolve();
+
+  return Promise.all(
+    imgs.map(img => new Promise(resolve => {
+      if(img.complete && img.naturalWidth > 0) return resolve();
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    }))
+  );
+}
+
+/* UPDATE */
+let didTriggerFinalEffects = false;
+function update(){
+document.getElementById("progress").innerText = solved + " / 3 puzzles solved";
+
+if(solved >= 3 && !didTriggerFinalEffects){
+didTriggerFinalEffects = true;
+setTimeout(async ()=>{
+  show("cert"); // certificate appears automatically
+  // Wait until slider images are ready before starting heart/petal animation
+  await assetsLoaded();
+  effects();
+},800);
+}
+}
+
+
+/* PUZZLE 1 */
+function check1(){
+let v=document.getElementById("q1").value.toLowerCase();
+if(v==="love"){
+solved++;
+document.getElementById("m1").innerText="✔ Correct";
+update();
+}else{
+document.getElementById("m1").innerText="Try again ❤️";
+}
+}
+
+/* PUZZLE 2 */
+function check2(){
+let v=document.getElementById("q2").value.toUpperCase();
+if(v==="SABBATHINA"){
+solved++;
+document.getElementById("m2").innerText="✔ Correct";
+update();
+}else{
+document.getElementById("m2").innerText="Wrong ❌";
+}
+}
+
+/* PUZZLE 3 */
+function check3(val){
+if(val==="us"){
+solved++;
+document.getElementById("m3").innerText="✔ Correct";
+update();
+}else{
+document.getElementById("m3").innerText="Try again ❤️";
+}
+}
+
+/* FINAL CERT SIGNING */
+function finish(){
+
+let name = document.getElementById("sabby").value.trim();
+
+if(name===""){
+alert("Please enter Sabbathina's name ❤️");
+return;
+}
+
+/* 🔥 JOIN NAMES */
+document.getElementById("finalSig").innerHTML =
+"💖 " + "Peter Blay ❤️ " + name + " 💖";
+
+setTimeout(()=>{
+show("end");
+},1200);
+}
+
+/* EFFECTS */
+function effects(){
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},200);
+
+setInterval(()=>{
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌸";
+p.style.left=Math.random()*20+"%";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),20);
+},10);
+
+}
+
+</script>
+
+</body>
+</html>
+
